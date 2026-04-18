@@ -1,0 +1,25 @@
+spring:
+  application:
+    name: app
+  datasource:
+    url: jdbc:h2:mem:camunda-db;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: sa
+  jpa:
+    hibernate:
+      ddl-auto: update
+
+server:
+  port: 8083
+
+camunda:
+  bpm:
+    admin-user:
+      id: admin
+      password: admin
+    deployment-resource-pattern:
+      - "classpath:processes/**/*.bpmn"
+    generic-properties:
+      properties:
+        historyTimeToLive: P180D
